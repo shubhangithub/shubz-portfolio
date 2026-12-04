@@ -79,7 +79,7 @@ export function WaveSpeedLaw({ palette: p }) {
       <div style={{ fontFamily: "var(--f-ui)", fontSize: 12, lineHeight: 1.55 }}>
         <div className="caps mono" style={{ color: p.muted, fontSize: 10, letterSpacing: "0.1em", marginBottom: 8 }}>The selected speed</div>
         <div style={{ fontSize: 11.5, color: p.ink, lineHeight: 1.6 }}>
-          A front exists for every speed on or above the curve. But start from a bump of invaders sitting in a sea of zeros, and the wave locks onto the <em>slowest</em> one — <span className="mono" style={{ color: p.accent }}>c* = 2√(rD)</span>.
+          A front exists for every speed on or above the curve. But start from a bump of invaders sitting in a sea of zeros, and the wave locks onto the <em>slowest</em> one — <span className="mono" style={{ color: p.ink }}>c* = 2√(rD)</span>.
         </div>
         <div className="mono" style={{ borderTop: `1px solid ${p.line}`, marginTop: 10, paddingTop: 10, fontSize: 10, color: p.muted, lineHeight: 1.6 }}>
           double r → c* ×1.41<br />

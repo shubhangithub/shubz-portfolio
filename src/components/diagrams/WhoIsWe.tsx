@@ -98,7 +98,7 @@ export function WhoIsWe({ palette: p }) {
           borderRadius: 3,
           minHeight: 90,
         }}>
-          <strong style={{ color: p.accent, display: "block", marginBottom: 3 }}>{hov.label}</strong>
+          <strong style={{ color: p.ink, display: "block", marginBottom: 3 }}>{hov.label}</strong>
           <span style={{ fontSize: 10, color: p.muted, display: "block", marginBottom: 6 }}>{hov.sub}</span>
           {hov.detail}
         </div>

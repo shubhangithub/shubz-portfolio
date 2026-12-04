@@ -179,7 +179,7 @@ export function IdeologyUnitGrid({ palette: p }) {
               <div style={{ width: 8, height: 8, borderRadius: "50%", background: CLUSTER_COLORS[k], opacity: 0.75, flexShrink: 0 }} />
               {label}
               {k === "civilization" && (
-                <span style={{ marginLeft: 2, color: CLUSTER_COLORS.civilization, opacity: 0.7, fontSize: 9 }}>(highlighted)</span>
+                <span style={{ marginLeft: 2, color: p.muted, opacity: 1, fontSize: 9 }}>(highlighted)</span>
               )}
             </div>
           ))}

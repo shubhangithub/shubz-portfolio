@@ -172,7 +172,7 @@ export function TuringRDFigure({ palette: p }) {
               all: "unset", cursor: "pointer",
               padding: "3px 10px",
               border: `1px solid ${activePreset === preset.name ? p.accent : p.line}`,
-              color: activePreset === preset.name ? p.accent : p.muted,
+              color: activePreset === preset.name ? p.ink : p.muted,
               background: activePreset === preset.name ? `${withAlpha(p.accent, "22")}` : "transparent",
               letterSpacing: "0.06em", transition: "all 160ms",
             }}>
@@ -187,7 +187,7 @@ export function TuringRDFigure({ palette: p }) {
             <span>F · feed rate</span>
             <span style={{ color: p.ink }}>{sliderF.toFixed(3)}</span>
           </div>
-          <input type="range" min="0.010" max="0.060" step="0.001"
+          <input aria-label="Feed rate F" type="range" min="0.010" max="0.060" step="0.001"
             value={sliderF} onChange={e => { setSliderF(+e.target.value); setActivePreset("custom"); }}
             style={sliderStyle}
           />
@@ -199,7 +199,7 @@ export function TuringRDFigure({ palette: p }) {
             <span>k · kill rate</span>
             <span style={{ color: p.ink }}>{sliderK.toFixed(3)}</span>
           </div>
-          <input type="range" min="0.040" max="0.075" step="0.001"
+          <input aria-label="Kill rate k" type="range" min="0.040" max="0.075" step="0.001"
             value={sliderK} onChange={e => { setSliderK(+e.target.value); setActivePreset("custom"); }}
             style={sliderStyle}
           />

@@ -401,7 +401,7 @@ body { background: var(--nb-paper); color: var(--nb-ink); }
 .tty-map nav strong { font:22px var(--f-display); font-weight:400; }
 .tty-map nav code { margin-left:auto; font-size:11px; color:var(--folio-muted); }
 /* Essay chrome shares the same page width and quieter secondary ink. */
-.folio-essay { --nb-muted:color-mix(in srgb,var(--nb-ink) 62%,var(--nb-paper)); }
+/* Essays inherit the canonical muted ink; remixing it weakened light-mode contrast. */
 .folio-essay > div:not(.folio-header) { max-width:1248px; margin-left:auto; margin-right:auto; }
 @media(max-width:1000px) {
  .walk-stage { grid-template-columns:1fr 1fr; } .walk-moment { padding:25px; } .walk-moment h2 {font-size:27px;} .walk-world {min-height:400px;} .cv-slip {width:230px;} .specimen-content {padding:12px;} .tool-grid {grid-template-columns:repeat(2,minmax(0,1fr));} .journal-page {padding:38px 25px 65px;} .journal-folio {left:25px;} .contact-grid {gap:35px;grid-template-columns:minmax(0,1fr) 240px;} .letter-paper {padding:23px;} .letter-actions {flex-wrap:wrap;} .conditions-grid {gap:12px;} .conditions-grid > div {padding-left:14px;}

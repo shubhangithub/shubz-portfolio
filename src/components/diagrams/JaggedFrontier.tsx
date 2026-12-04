@@ -69,7 +69,7 @@ export function JaggedFrontier({ palette: p }) {
     fontFamily: "var(--f-mono)",
     fontSize: 10,
     border: `1px solid ${active ? p.accent : p.line}`,
-    color: active ? p.accent : p.muted,
+    color: active ? p.ink : p.muted,
     background: active ? `color-mix(in oklch, ${p.accent} 8%, transparent)` : "transparent",
     cursor: "pointer",
     borderRadius: 2,

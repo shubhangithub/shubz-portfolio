@@ -53,7 +53,7 @@ export function PhaseUnitWiring({ palette: p }) {
 
   return (
     <div style={{ fontFamily: "var(--f-ui)" }}>
-      <div style={{ overflowX: "auto" }}>
+      <div style={{ overflowX: "auto" }} tabIndex={0} role="region" aria-label="Kill chain phases and course units, horizontally scrollable">
         <svg
           viewBox={`0 0 ${SVG_W} ${SVG_H}`}
           style={{ width: "100%", minWidth: 400, height: "auto", display: "block" }}

@@ -20,10 +20,10 @@ export function PullQuote({ children, color }) {
         top: "0.6rem",
         left: "1.6rem",
         fontFamily: "var(--f-mono)",
-        fontSize: "0.65rem",
+        fontSize: 11,
         letterSpacing: "0.12em",
         color: color,
-        opacity: 0.6,
+        opacity: 1,
         fontStyle: "normal",
         userSelect: "none",
       }}>// pull</span>

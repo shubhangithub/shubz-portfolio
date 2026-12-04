@@ -201,7 +201,7 @@ export function ArticleV5({
         {/* LEFT RAIL — TOC + meta JSON. Sticky on desktop, scrolls above
             article on mobile. */}
         {!isMobile && (
-          <aside style={{ position: "relative" }}>
+          <aside className="article-meta-rail" style={{ position: "relative" }}>
             <div style={{ position: "sticky", top: 115 }}>
               {!post.draft && <BookmarkRuler slug={post.slug} />}
 
@@ -257,7 +257,6 @@ export function ArticleV5({
                     return (
                       <a key={rp.slug}
                         href={`/${rp.slug}/`}
-                        onClick={(e) => { e.preventDefault(); onNavigate("essay", rp.slug); }}
                         style={{
                           padding: 14, border: `1px solid ${withAlpha(t.muted, "55")}`, background: t.paper2,
                           textDecoration: "none", color: "inherit",
@@ -293,7 +292,7 @@ export function ArticleV5({
               marginTop: 48, paddingTop: 26, borderTop: `1px solid ${withAlpha(t.muted, "55")}`,
             }}>
               {prev ? (
-                <a href={`/${prev.slug}/`} onClick={(e) => { e.preventDefault(); onNavigate("essay", prev.slug); }} style={{
+                <a href={`/${prev.slug}/`} style={{
                   padding: 16, border: `1px solid ${withAlpha(t.muted, "55")}`,
                   background: t.paper2, textDecoration: "none", color: "inherit",
                 }}>
@@ -302,7 +301,7 @@ export function ArticleV5({
                 </a>
               ) : <span />}
               {next ? (
-                <a href={`/${next.slug}/`} onClick={(e) => { e.preventDefault(); onNavigate("essay", next.slug); }} style={{
+                <a href={`/${next.slug}/`} style={{
                   padding: 16, border: `1px solid ${withAlpha(t.muted, "55")}`,
                   background: t.paper2, textAlign: "right" as any, textDecoration: "none", color: "inherit",
                 }}>
@@ -354,7 +353,7 @@ export function ArticleV5({
                 </>
               )}
 
-              <a href="/writing/" onClick={(e) => { e.preventDefault(); onNavigate("writing"); }} style={{
+              <a href="/writing/" style={{
                 display: "inline-block",
                 fontFamily: isMobile ? "var(--f-ui)" : "var(--f-mono)", fontSize: 11, color: accent,
                 textDecoration: "none", letterSpacing: "0.08em",

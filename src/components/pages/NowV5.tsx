@@ -53,10 +53,14 @@ export function NowV5({ dark, toggleTheme }: PageProps) {
     const restore = (event?: Event) => {
       cancelAnimationFrame(frame);
       const params = new URLSearchParams(location.search);
-      const raw = params.get("entry"),
+      let hash = "";
+      try { hash = decodeURIComponent(location.hash.slice(1)); } catch {}
+      const hashEntry = /^journal-entry-(\d+)$/.exec(hash)?.[1];
+      const hashYear = /^journal-year-(\d{4})$/.exec(hash)?.[1];
+      const raw = params.get("entry") ?? hashEntry ?? null,
         entry = raw !== null && /^\d+$/.test(raw) ? Number(raw) : -1;
       const page = Number(params.get("page")),
-        year = params.get("year");
+        year = params.get("year") ?? hashYear;
       let target = "";
       if (entry >= 0 && entry < JOURNAL_ENTRIES.length) {
         setSelected([entry]);
@@ -163,6 +167,7 @@ export function NowV5({ dark, toggleTheme }: PageProps) {
               key={j.href}
               href={j.href}
               onClick={(e) => {
+                if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
                 e.preventDefault();
                 jumpSection(j.href);
               }}

@@ -54,6 +54,7 @@ export function DefencePillars({ palette: p }) {
       {/* toggle */}
       <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: 10, marginBottom: "1rem" }}>
         <button
+          aria-pressed={!showConcentrated}
           onClick={() => setShowConcentrated(false)}
           style={{
             padding: "3px 10px",
@@ -62,14 +63,16 @@ export function DefencePillars({ palette: p }) {
             letterSpacing: "0.06em",
             border: `1px solid ${p.line}`,
             borderRadius: 2,
-            background: !showConcentrated ? p.accent : "transparent",
-            color: !showConcentrated ? p.paper : p.muted,
+            background: !showConcentrated ? p.paper : "transparent",
+            boxShadow: !showConcentrated ? `inset 0 -2px ${p.accent}` : "none",
+            color: p.ink,
             cursor: "pointer",
             transition: "background 180ms, color 180ms",
           }}
         >distributed</button>
         <span style={{ fontFamily: "var(--f-mono, monospace)", fontSize: 10, color: p.muted }}>↔</span>
         <button
+          aria-pressed={showConcentrated}
           onClick={() => setShowConcentrated(true)}
           style={{
             padding: "3px 10px",
@@ -78,8 +81,9 @@ export function DefencePillars({ palette: p }) {
             letterSpacing: "0.06em",
             border: `1px solid ${p.line}`,
             borderRadius: 2,
-            background: showConcentrated ? p.accent : "transparent",
-            color: showConcentrated ? p.paper : p.muted,
+            background: showConcentrated ? p.paper : "transparent",
+            boxShadow: showConcentrated ? `inset 0 -2px ${p.accent}` : "none",
+            color: p.ink,
             cursor: "pointer",
             transition: "background 180ms, color 180ms",
           }}
@@ -124,7 +128,7 @@ export function DefencePillars({ palette: p }) {
                 fontFamily: "var(--f-mono, monospace)",
                 fontSize: 10,
                 letterSpacing: "0.08em",
-                color: pillar.dotColor,
+                color: p.ink,
                 textTransform: "uppercase",
               }}>{pillar.name}</span>
             </div>
@@ -159,8 +163,8 @@ export function DefencePillars({ palette: p }) {
                         marginLeft: 5,
                         fontFamily: "var(--f-mono, monospace)",
                         fontSize: 9,
-                        color: isHighlighted ? pillar.dotColor : p.muted,
-                        opacity: 0.7,
+                        color: p.muted,
+                        opacity: 1,
                         transition: "color 200ms",
                       }}>[concentrated]</span>
                     )}

@@ -91,10 +91,10 @@ export function RecEngineSwarm({ palette: p }) {
       <div style={{ fontFamily: "var(--f-ui)", fontSize: 12, lineHeight: 1.55 }}>
         <div className="caps mono" style={{ color: p.muted, fontSize: 10, letterSpacing: "0.1em", marginBottom: 8 }}>Engines · click to toggle</div>
         {engines.map(e => (
-          <div key={e.id} onClick={() => setEnabled(s => ({ ...s, [e.id]: !s[e.id] }))} style={{ display: "flex", alignItems: "center", gap: 8, padding: "3px 0", cursor: "pointer", color: enabled[e.id] ? p.ink : p.muted, transition: "color 220ms" }}>
+          <button className="engine-toggle" type="button" aria-pressed={enabled[e.id]} key={e.id} onClick={() => setEnabled(s => ({ ...s, [e.id]: !s[e.id] }))} style={{ width: "100%", minHeight: 44, border: 0, background: "transparent", font: "inherit", textAlign: "left", display: "flex", alignItems: "center", gap: 8, padding: "3px 0", cursor: "pointer", color: enabled[e.id] ? p.ink : p.muted, transition: "color 220ms" }}>
             <span style={{ width: 12, height: 12, border: `1px solid ${e.color}`, background: enabled[e.id] ? e.color : "transparent", flexShrink: 0, position: "relative" }} />
             <span style={{ flex: 1, fontSize: 11, textDecoration: enabled[e.id] ? "none" : "line-through" }}>{e.label}</span>
-          </div>
+          </button>
         ))}
         <div style={{ marginTop: 10, fontSize: 10, color: p.muted, lineHeight: 1.5 }}>Filled songs = surfaced by ≥2 enabled engines. Toggle one off and the consensus shifts.</div>
       </div>

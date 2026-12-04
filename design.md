@@ -734,3 +734,25 @@ an actual non-zero audio signal, mute, persisted preference and recovery.
 Petting Pixel plays a soft three-second pulsed purr, matching the happy animation,
 rather than a sequence of notification notes. Repeat pets restart the purr;
 muting or leaving the page stops it. Sounds still require explicit opt-in.
+
+## Browser regression guardrails
+
+Keep ordinary essay destinations as native links so Command/Ctrl-click and
+new-tab navigation work. Journal entry/year hashes must select their page even
+without query parameters; Left/Right arrows turn the focused page and cancelled
+touches must not leave a pending swipe.
+
+Phone essays must fit in the initial server-rendered HTML, before hydration.
+Keep sources visible and the reading column usable when JavaScript is delayed
+or disabled. Inherit the canonical muted ink rather than blending a weaker
+local substitute. Diagram colours may distinguish marks, but small labels and
+selected controls still need readable text on their actual panel background.
+Every slider needs a programmatic label; diagram selections need native keyboard
+controls. Run `scripts/checks/browser-regressions.mjs` against a running local
+server after changing these interactions (`CHROME_PATH` can select the browser).
+
+The supported build runtime is Node 24. Astro and its integrations must be
+upgraded together; retain React 18's non-streaming render setting and test graph
+hydration after upgrades. Scoped dependency overrides keep Vercel's routing
+compiler on the patched 6.x API and its archive extractor on patched tar 8.
+Validate the production dependency audit and both site builds when updating them.

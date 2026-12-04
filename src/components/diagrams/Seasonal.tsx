@@ -106,15 +106,15 @@ export function LotkaVolterra({ width, height, accent, ink, muted, line, theme, 
           {/* sliders + reset */}
           <div style={{ display: "grid", gridTemplateColumns: "auto 1fr auto", gap: "2px 0.5rem", alignItems: "center", marginTop: 6, fontSize: 10, fontFamily: "var(--f-mono)", color: muted }}>
             <span>predation β</span>
-            <input type="range" min="0.25" max="0.6" step="0.01" value={beta} onChange={e => setBeta(+e.target.value)} style={{ width: "100%", accentColor: accent, height: 18 }} />
+            <input aria-label="Predation rate β" type="range" min="0.25" max="0.6" step="0.01" value={beta} onChange={e => setBeta(+e.target.value)} style={{ width: "100%", accentColor: accent, height: 18 }} />
             <span style={{ color: ink, minWidth: 28, textAlign: "right" }}>{beta.toFixed(2)}</span>
             <span>fox death γ</span>
-            <input type="range" min="0.6" max="1.5" step="0.01" value={gamma} onChange={e => setGamma(+e.target.value)} style={{ width: "100%", accentColor: accent, height: 18 }} />
+            <input aria-label="Fox death rate γ" type="range" min="0.6" max="1.5" step="0.01" value={gamma} onChange={e => setGamma(+e.target.value)} style={{ width: "100%", accentColor: accent, height: 18 }} />
             <span style={{ color: ink, minWidth: 28, textAlign: "right" }}>{gamma.toFixed(2)}</span>
           </div>
 
           <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", marginTop: 6 }}>
-            <button onClick={reset} style={{ all: "unset", cursor: "pointer", fontFamily: "var(--f-mono)", fontSize: 10, padding: "2px 8px", border: `1px solid ${line}`, color: accent, letterSpacing: "0.06em" }}>RESET</button>
+            <button onClick={reset} style={{ all: "unset", cursor: "pointer", fontFamily: "var(--f-mono)", fontSize: 10, padding: "2px 8px", border: `1px solid ${line}`, color: ink, letterSpacing: "0.06em" }}>RESET</button>
             <span className="mono" style={{ fontSize: 9, color: muted }}>{monthName.toLowerCase()}</span>
           </div>
 

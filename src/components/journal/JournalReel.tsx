@@ -70,7 +70,13 @@ export function JournalReel({ t, selected, onChoose }: {
       <span className="journal-frame-count" aria-live="polite">{COPY.page} {active+1} / {JOURNAL_ENTRIES.length}</span>
       <div className="journal-reel-controls"><button aria-label={COPY.previous} disabled={active===0} onClick={()=>step(-1)}>← <span>{COPY.newer}</span></button><button aria-label={COPY.next} disabled={active===JOURNAL_ENTRIES.length-1} onClick={()=>step(1)}><span>{COPY.older}</span> →</button></div>
     </div>
-    <div className="journal-bound-book" onTouchStart={e=>{if(!book || (e.target as Element).closest('a,button,select'))return;const p=e.touches[0];touch.current={x:p.clientX,y:p.clientY};}} onTouchEnd={e=>{const start=touch.current;touch.current=null;if(!start)return;const p=e.changedTouches[0],dx=p.clientX-start.x,dy=p.clientY-start.y;if(Math.abs(dx)>65 && Math.abs(dx)>Math.abs(dy)*1.5)step(dx<0?1:-1);}}>
+    <div className="journal-bound-book" onKeyDown={e=>{
+      if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey || (e.target as Element).closest('input,textarea,select,[contenteditable="true"]')) return;
+      if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
+        e.preventDefault();
+        step(e.key === 'ArrowRight' ? 1 : -1);
+      }
+    }} onTouchCancel={()=>{touch.current=null;}} onTouchStart={e=>{if(!book || (e.target as Element).closest('a,button,select'))return;const p=e.touches[0];touch.current={x:p.clientX,y:p.clientY};}} onTouchEnd={e=>{const start=touch.current;touch.current=null;if(!start)return;const p=e.changedTouches[0],dx=p.clientX-start.x,dy=p.clientY-start.y;if(Math.abs(dx)>65 && Math.abs(dx)>Math.abs(dy)*1.5)step(dx<0?1:-1);}}>
       {book && <aside className="journal-verso" aria-hidden="true">
         <span className="journal-bookplate">{COPY.bookplate}</span>
         <div className="journal-date-study"><span>{entry.date.slice(0,4)}</span><strong>{entry.date.slice(5)}</strong></div>

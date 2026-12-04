@@ -9,7 +9,7 @@
   font: 13px var(--f-ui); cursor: pointer; text-align: left;
   transition: border-color 200ms var(--ease-out), color 200ms var(--ease-out), background 200ms var(--ease-out);
 }
-.front-door-tabs button > span { font: 11px var(--f-mono); color: var(--tab-accent); }
+.front-door-tabs button > span { font: 11px var(--f-mono); color: var(--nb-ink); }
 .front-door-tabs button:hover { border-color: var(--tab-accent); color: var(--nb-ink); }
 .front-door-tabs button[aria-selected="true"] { border-color: var(--tab-accent); color: var(--nb-ink); background: color-mix(in srgb, var(--tab-accent) 8%, transparent); }
 
@@ -25,7 +25,7 @@
 .front-door-dek { margin: 0 0 26px; font-size: 21px; line-height: 1.45; font-style: italic; color: var(--nb-softInk); max-width: 32ch; }
 .front-door-opening { margin: 0; font-size: 18px; line-height: 1.7; color: var(--nb-ink); max-width: 58ch; }
 .front-door-actions { margin-top: 30px; display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
-.front-door-actions .folio-button > span { color: color-mix(in srgb, var(--nb-paper) 60%, transparent); }
+.front-door-actions .folio-button > span { color: inherit; }
 .front-door-meta { font: 11px var(--f-mono); color: var(--nb-muted); letter-spacing: .04em; }
 
 .front-door-figure { min-width: 0; }

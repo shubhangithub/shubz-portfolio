@@ -1064,3 +1064,11 @@ html[data-theme="dark"] .folio {
 .article-mobile-details dl>div {display:flex;justify-content:space-between;gap:18px;padding:5px 0;border-bottom:1px solid var(--nb-rule);}
 .article-mobile-details dt {color:var(--nb-muted);}
 .article-mobile-details dd {margin:0;text-align:right;color:var(--nb-ink);}
+
+/* The initial server-rendered essay must fit phones before React hydrates. */
+@media(max-width:1020px) {
+  .folio .article-wide-layout {grid-template-columns:minmax(0,1fr)!important;padding-inline:20px!important;max-width:100%!important;}
+  .folio .article-meta-rail {order:2;}
+  .folio .article-meta-rail > div,.folio .article-sources > div {position:static!important;}
+  .folio .article-wide-header {padding:16px 20px 0!important;}
+}

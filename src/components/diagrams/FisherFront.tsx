@@ -113,7 +113,7 @@ export function FisherFront({ palette: p }) {
         <div className="mono" style={{ borderTop: `1px solid ${p.line}`, marginTop: 10, paddingTop: 10, fontSize: 10, display: "grid", gridTemplateColumns: "auto 1fr", columnGap: 8, rowGap: 6, color: p.ink }}>
           <span style={{ color: p.muted }}>r</span><span>{r.toFixed(2)}</span>
           <span style={{ color: p.muted }}>D</span><span>{D.toFixed(2)} (fixed)</span>
-          <span style={{ color: p.muted }}>c = 2√(rD)</span><span style={{ color: p.accent }}>{c.toFixed(2)}</span>
+          <span style={{ color: p.muted }}>c = 2√(rD)</span><span style={{ color: p.ink }}>{c.toFixed(2)}</span>
           <span style={{ color: p.muted }}>front width</span><span>~ √(D/r) = {widthFrac.toFixed(2)}</span>
         </div>
         <div style={{ marginTop: 12, fontSize: 10, color: p.muted, lineHeight: 1.5 }}>Turn r up: the front moves faster and sharpens at the same time. Both are set by the same two numbers.</div>

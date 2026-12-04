@@ -2,7 +2,7 @@
   "name": "personal-site",
   "type": "module",
   "private": true,
-  "description": "shubzsharma.com \u2014 personal site (Astro + React islands).",
+  "description": "shubzsharma.com — personal site (Astro + React islands).",
   "scripts": {
     "dev": "astro dev",
     "start": "astro dev",
@@ -17,16 +17,16 @@
     "export:all": "node scripts/capture-figures.js && node scripts/export-markdown.js"
   },
   "dependencies": {
-    "@astrojs/react": "^4.0.0",
-    "@astrojs/rss": "^4.0.18",
-    "@astrojs/sitemap": "^3.2.0",
-    "@astrojs/vercel": "^9.0.5",
-    "astro": "^5.0.0",
+    "@astrojs/react": "^7.1.9",
+    "@astrojs/rss": "^4.0.19",
+    "@astrojs/sitemap": "^3.7.7",
+    "@astrojs/vercel": "^12.0.0",
+    "astro": "^7.4.14",
     "marked": "^16.4.2",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
     "react-github-calendar": "^5.0.6",
-    "sharp": "^0.34.5",
+    "sharp": "^0.35.6",
     "three": "^0.186.0"
   },
   "devDependencies": {
@@ -34,7 +34,18 @@
     "@types/react": "^18.3.0",
     "@types/react-dom": "^18.3.0",
     "@types/three": "^0.186.0",
-    "puppeteer": "^23.0.0",
+    "puppeteer": "^26.0.0",
     "typescript": "^5.6.0"
+  },
+  "overrides": {
+    "@vercel/routing-utils": {
+      "path-to-regexp": "^6.3.0"
+    },
+    "@mapbox/node-pre-gyp": {
+      "tar": "^8.1.2"
+    }
+  },
+  "engines": {
+    "node": "24.x"
   }
 }

@@ -93,7 +93,7 @@ export function MosquitoThreshold({ palette: p }) {
 
         <div className="mono" style={{ borderTop: `1px solid ${p.line}`, marginTop: 10, paddingTop: 10, fontSize: 12, display: "grid", gridTemplateColumns: "auto 1fr", columnGap: 8, rowGap: 6, color: p.ink }}>
           <span style={{ color: p.muted }}>R</span>
-          <span style={{ color: endemic ? p.accent : p.muted }}>{r0.toFixed(2)}</span>
+          <span style={{ color: endemic ? p.ink : p.muted }}>{r0.toFixed(2)}</span>
           <span style={{ color: p.muted }}>critical m*</span>
           <span>{mCrit < 50 ? mCrit.toFixed(2) : "—"}</span>
           <span style={{ color: p.muted }}>endemic x*</span>
@@ -192,8 +192,8 @@ export function ControlLevers({ palette: p }) {
           <span style={{ color: p.muted }}>reduction</span><span>{(effort * 100).toFixed(0)}%</span>
           <span style={{ color: p.muted }}>cut numbers</span>
           <span>{sprayNow > 0 ? `${(sprayNow * 100).toFixed(0)}%` : "0% limit"}</span>
-          <span style={{ color: p.accent }}>cut bites</span>
-          <span style={{ color: p.accent }}>{netsNow > 0 ? `${(netsNow * 100).toFixed(0)}%` : "0% limit"}</span>
+          <span style={{ color: p.ink }}>cut bites</span>
+          <span style={{ color: p.ink }}>{netsNow > 0 ? `${(netsNow * 100).toFixed(0)}%` : "0% limit"}</span>
         </div>
         <div style={{ marginTop: 12, fontSize: 12, color: p.muted, lineHeight: 1.5 }}>
           Same baseline R = 3, same axis. The biting-rate curve reaches one at {(netsCut * 100).toFixed(1)}% because the biting rate is squared. This compares parameters, not intervention costs.

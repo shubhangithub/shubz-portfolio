@@ -41,10 +41,10 @@ export function EnsembleConsensus({ palette: p }) {
         {engineDefs.map(e => (
           <div key={e.id} style={{ marginBottom: 10 }}>
             <div style={{ display: "flex", justifyContent: "space-between", fontFamily: "var(--f-mono)", fontSize: 10, color: p.muted, marginBottom: 2 }}>
-              <span style={{ color: e.color }}>{e.label}</span>
+              <span style={{ color: p.ink }}>{e.label}</span>
               <span style={{ color: p.ink }}>{weights[e.id].toFixed(2)}</span>
             </div>
-            <input type="range" min={0} max={0.5} step={0.01} value={weights[e.id]} onChange={ev => setWeights(w => ({ ...w, [e.id]: +ev.target.value }))} style={{ ...sliderStyle, accentColor: e.color }} />
+            <input aria-label={`${e.label} weight`} type="range" min={0} max={0.5} step={0.01} value={weights[e.id]} onChange={ev => setWeights(w => ({ ...w, [e.id]: +ev.target.value }))} style={{ ...sliderStyle, accentColor: e.color }} />
           </div>
         ))}
         <div className="mono" style={{ fontSize: 9, color: p.muted, marginTop: 4 }}>final_score = Σ w_i · s_i + consensus_boost</div>
@@ -57,7 +57,7 @@ export function EnsembleConsensus({ palette: p }) {
             <div key={song.title} onMouseEnter={() => setHover(song.title)} onMouseLeave={() => setHover(null)} style={{ display: "flex", alignItems: "center", gap: 8, padding: "5px 0", borderBottom: `1px solid ${p.line}`, cursor: "pointer", transition: "background 200ms", background: isHov ? `color-mix(in oklch, ${p.accent} 6%, transparent)` : "transparent" }}>
               <span className="mono" style={{ fontSize: 10, color: p.muted, width: 16 }}>{i + 1}</span>
               <span style={{ flex: 1, fontFamily: "var(--f-ui)", fontSize: 11, color: p.ink, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{song.title}</span>
-              <span className="mono" style={{ fontSize: 10, color: p.accent }}>{song.score.toFixed(2)}</span>
+              <span className="mono" style={{ fontSize: 10, color: p.ink }}>{song.score.toFixed(2)}</span>
             </div>
           );
         })}
@@ -68,7 +68,7 @@ export function EnsembleConsensus({ palette: p }) {
             <div style={{ marginTop: 8, fontSize: 10, color: p.muted, lineHeight: 1.5, fontFamily: "var(--f-ui)" }}>
               {engineDefs.map(e => (
                 <span key={e.id} style={{ marginRight: 8 }}>
-                  <span style={{ color: e.color }}>{e.label}</span>
+                  <span style={{ color: p.ink }}>{e.label}</span>
                   <span className="mono" style={{ marginLeft: 3 }}>{song.scores[e.id].toFixed(2)}</span>
                 </span>
               ))}
